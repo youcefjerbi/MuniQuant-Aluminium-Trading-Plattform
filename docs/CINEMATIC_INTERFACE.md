@@ -2,6 +2,14 @@
 
 The overview combines a local looping film, editorial typography, a moving word strip, animated document/network/signal cards, scroll reveals, a small magnetic button effect and a narrated platform-film dialog. Other workspace pages share the updated palette, navigation and hover treatment.
 
+## Corporate design
+
+Both the Workspace and the Data Core follow the muniQuant corporate design of 15 November 2026. `theme.css` holds the tokens: brand blue `#144AF8`, cream `#F8F5EF` (light mode), navy `#101E3A` (dark mode and film panels), light blue `#C0DDFF`, dark text `#222A31` and muted grey `#9CA2A8`. Green and red remain reserved for signals such as BUY/SELL and PASS/fail. Small grey text uses a darker grey than `#9CA2A8` on light backgrounds so it stays readable.
+
+- **Logo**: `app/static/brand/mark.svg` and `wordmark.svg` are vector traces of the portfolio's logo and TT Octosquares wordmark. The wordmark is a CSS mask, so it takes the text colour in both themes. The Apache-2.0 licence grants no trademark rights to either.
+- **Type**: Helvetica for text. Headlines, labels and large figures use `--font-display`, which starts with TT Octosquares. That typeface is commercial and is not shipped here: it renders only where it is installed locally, and otherwise falls back to Helvetica Bold in capitals. Self-hosting it needs a web licence from TypeType.
+- **Films**: the films were rendered in the earlier green palette. CSS shows them as a brand-blue duotone, so the files are unchanged.
+
 ## Media provenance
 
 - `app/static/media/aluminium-motion.mp4`: original, procedurally rendered 12-second silent aluminium-fin sculpture. Decorative artwork, not footage of a registered facility or a live data feed. The matching JPEG is its first frame. Regenerate with `python scripts/render_brand_film.py` after installing optional authoring dependencies `numpy`, `Pillow` and `imageio-ffmpeg` in a development environment. These are not application dependencies.
