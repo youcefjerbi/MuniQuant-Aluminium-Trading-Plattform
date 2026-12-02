@@ -4,18 +4,19 @@
 (()=>{
   'use strict';
   const MAX_PIXEL_RATIO=1.5, RENDER_SCALE=.5, COLOR_EASE=.045, POINTER_EASE=.07, PULSE_DECAY=.94;
-  // [accent A, accent B, dark base, light base] per tab, 0-1 RGB. Brand stays green / black / red.
+  // [accent A, accent B, dark base, light base] per tab, 0-1 RGB: brand blues over navy (dark) or cream (light).
   const PALETTES={
-    overview:[[.18,.78,.38],[.05,.38,.24],[.02,.045,.03],[.93,.96,.93]],
-    facilities:[[.16,.74,.52],[.04,.30,.30],[.02,.05,.045],[.92,.96,.95]],
-    evidence:[[.34,.82,.30],[.10,.42,.16],[.025,.05,.025],[.94,.96,.92]],
-    review:[[.80,.62,.22],[.38,.26,.07],[.05,.04,.02],[.97,.95,.90]],
-    leads:[[.86,.30,.38],[.36,.08,.14],[.055,.025,.03],[.97,.92,.93]],
-    research:[[.20,.70,.64],[.06,.26,.36],[.02,.045,.055],[.92,.96,.97]],
-    investigations:[[.62,.80,.26],[.22,.38,.08],[.035,.05,.02],[.95,.97,.91]],
-    map:[[.12,.72,.46],[.03,.28,.22],[.015,.045,.035],[.91,.96,.94]],
-    quality:[[.88,.34,.30],[.30,.14,.08],[.05,.035,.03],[.97,.93,.92]],
+    overview:[[.047,.174,.584],[.026,.104,.358],[.063,.118,.227],[.973,.961,.937]],
+    facilities:[[.06,.24,.57],[.026,.13,.325],[.063,.118,.227],[.973,.961,.937]],
+    evidence:[[.18,.312,.6],[.039,.13,.358],[.063,.118,.227],[.973,.961,.937]],
+    review:[[.27,.372,.6],[.065,.143,.325],[.063,.118,.227],[.973,.961,.937]],
+    leads:[[.12,.21,.588],[.065,.078,.293],[.063,.118,.227],[.973,.961,.937]],
+    research:[[.06,.288,.588],[.019,.143,.312],[.063,.118,.227],[.973,.961,.937]],
+    investigations:[[.21,.27,.588],[.065,.104,.312],[.063,.118,.227],[.973,.961,.937]],
+    map:[[.072,.252,.552],[.019,.13,.273],[.063,.118,.227],[.973,.961,.937]],
+    quality:[[.24,.33,.6],[.052,.117,.312],[.063,.118,.227],[.973,.961,.937]],
   };
+
   const VERTEX='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FRAGMENT=`precision mediump float;
 uniform vec2 uRes,uMouse;uniform float uTime,uScroll,uPulse,uLight;uniform vec3 uA,uB,uBase;
@@ -73,9 +74,11 @@ void main(){
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const motionOn=()=>document.body?.dataset.motion!=='off'&&!reducedMotion.matches;
   const route=()=>(location.hash||'#overview').slice(1);
+  // Light mode keeps the cream page: pale sky-blue clouds instead of the deep blues used on navy.
+  const LIGHT_ACCENTS=[[.753,.867,1],[.56,.68,.98]];
   const paletteFor=theme=>{
     const [a,b,dark,light]=PALETTES[route()]||PALETTES.overview;
-    return [...a,...b,...(theme==='light'?light:dark)];
+    return theme==='light'?[...LIGHT_ACCENTS[0],...LIGHT_ACCENTS[1],...light]:[...a,...b,...dark];
   };
   const theme=()=>document.documentElement.dataset.theme==='light'?'light':'dark';
   function retarget(){
